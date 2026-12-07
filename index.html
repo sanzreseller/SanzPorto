@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070809">
+<title>Ihsan Ramadhan | Portofolio</title>
+<meta name="description" content="Portofolio Ihsan Ramadhan: web developer, desainer, dan pebisnis yang membangun segalanya dari nol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- ===== Lapisan sinematik (latar) ===== -->
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="beams" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<!-- ===== Lapisan atas ===== -->
+<div id="mb" aria-hidden="true"></div>
+<div id="grain" aria-hidden="true"></div>
+<svg id="liq" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="b" d=""/><path class="a" d=""/></svg>
+<div class="bars" aria-hidden="true"><i></i><i></i></div>
+
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld">
+    <p class="ld-k">Portofolio</p>
+    <h1 class="ld-n">Ihsan <em>Ramadhan</em></h1>
+    <div class="ld-bar"><i id="lb"></i></div>
+    <b id="lp">000</b>
+  </div>
+</div>
+
+<!-- Filter distorsi untuk hover gambar -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="distort" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence id="distort-t" type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap id="distort-d" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="fade t" aria-hidden="true"></div><div class="fade b" aria-hidden="true"></div>
+<a class="logo" href="#beranda" data-go>Ihsan <em>Ramadhan</em></a>
+
+<nav class="nav glass" aria-label="Menu utama">
+  <i class="ind" aria-hidden="true"></i>
+  <a href="#beranda" data-go>Beranda</a>
+  <a href="#tentang" data-go>Tentang</a>
+  <a href="#karya" data-go>Karya</a>
+  <a href="#keahlian" data-go>Keahlian</a>
+  <a href="#pendidikan" data-go>Sekolah</a>
+  <a href="#kontak" data-go>Kontak</a>
+</nav>
+
+<div class="rail" aria-hidden="true"><b id="rn">01</b><span class="track"><i id="rf"></i></span><small>06</small></div>
+<i id="pg" aria-hidden="true"></i>
+<div id="cur" aria-hidden="true"><i class="ring"></i><i class="dot"></i><span class="lbl"></span></div>
+
+<main id="cam">
+
+<!-- ================= 01 BERANDA ================= -->
+<section id="beranda" class="page hero">
+  <div class="wrap hero-grid">
+
+    <div class="hero-copy glass lg rv" style="--d:.15s">
+      <p class="eyebrow"><span class="live"></span>Portofolio 2026</p>
+      <h1 data-split="chars" aria-label="Ihsan Ramadhan"><span class="l1">Ihsan</span> <em class="l2">Ramadhan</em></h1>
+      <p class="role rv" style="--d:.9s">Web developer, desainer, dan pebisnis yang membangun segalanya dari nol.</p>
+      <div class="row rv" style="--d:1.05s">
+        <a class="btn main mag" href="#karya" data-go><span class="t">Lihat karya</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn mag" href="#kontak" data-go><span class="t">Hubungi saya</span></a>
+      </div>
+      <ul class="meta rv" style="--d:1.2s">
+        <li><b>20+</b><span>karya</span></li>
+        <li><b>4</b><span>bidang kerja</span></li>
+        <li><b>2025</b><span>mulai berkarya</span></li>
+      </ul>
+    </div>
+
+    <figure class="stage rv" style="--d:.35s" id="stage">
+      <div class="flare" aria-hidden="true"><i class="streak"></i><i class="core"></i><i class="gh g1"></i><i class="gh g2"></i><i class="gh g3"></i></div>
+      <div class="box" id="box">
+        <div class="box-bg layer">
+          <i class="cone"></i><i class="grid"></i>
+          <span class="ghost">IHSAN</span>
+          <span class="tr">Portofolio · 2026</span>
+          <i class="cn c1"></i><i class="cn c2"></i><i class="cn c3"></i><i class="cn c4"></i>
+        </div>
+        <div class="photo layer" id="photo">
+          <img class="c" src="assets/ihsan.webp" alt="Foto Ihsan Ramadhan memegang buket kelulusan" width="900" height="1408" fetchpriority="high">
+          <img class="g" src="assets/ihsan.webp" alt="" aria-hidden="true" width="900" height="1408">
+          <i class="spot" id="spot"></i>
+        </div>
+        <span class="chip c1 layer"><i></i>Web Developer</span>
+        <span class="chip c2 layer"><i></i>Desainer</span>
+        <span class="chip c3 layer"><i></i>Pebisnis</span>
+      </div>
+      <figcaption class="cap">Arahkan kursor ke foto</figcaption>
+    </figure>
+
+  </div>
+  <a class="scroll-cue" href="#tentang" data-go aria-label="Gulir ke bawah"><span>Gulir</span><i></i></a>
+</section>
+
+<!-- ================= 02 TENTANG ================= -->
+<section id="tentang" class="page about">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="no">02</span>Tentang</p>
+    <div class="about-grid">
+      <div class="about-l">
+        <h2 class="big focus" data-split="words" aria-label="Tentang saya">Tentang <em>saya</em></h2>
+        <div class="glass pad rv" style="--d:.1s" data-tilt>
+          <p class="lead">Nama lengkap saya <b>Ihsan Ramadhan</b>. Pekerjaan saya menyatukan tiga hal: membuat website, merancang visual, dan mengelola keuangan bisnis.</p>
+          <p class="lead">Sejak Agustus 2025 saya menjalankan bisnis sendiri dan berhasil membangun nama di industrinya.</p>
+        </div>
+        <div class="glass stats rv" style="--d:.2s" data-tilt>
+          <div><b data-n="4">0</b><span>bidang kerja</span></div>
+          <div><b data-n="20" data-s="+">0</b><span>karya</span></div>
+          <div><b data-n="8">0</b><span>alat dikuasai</span></div>
+        </div>
+      </div>
+
+      <div class="about-r">
+        <div class="glass pad tlwrap rv" style="--d:.15s" data-tilt>
+          <p class="mini">Perjalanan</p>
+          <ol class="tl" id="tl">
+            <li><b>2025</b><span>Menguasai desain logo dan poster dengan Adobe Illustrator, Canva, Pixellab, CapCut, dan Alight Motion.</span></li>
+            <li><b>Agustus 2025</b><span>Membangun bisnis sendiri.</span></li>
+            <li><b>Sekarang</b><span>Menulis kode dengan HTML, CSS, dan Java, serta mengerjakan game RPG 2D.</span></li>
+          </ol>
+          <i class="tl-line"><i id="tl-fill"></i></i>
+        </div>
+      </div>
+    </div>
+
+    <p class="quote" id="quote" aria-label="Satu orang, tiga keahlian, satu tujuan: membuat sesuatu yang layak dikenang.">Satu orang, tiga keahlian, satu tujuan: membuat sesuatu yang layak dikenang.</p>
+  </div>
+</section>
+
+<!-- ================= 03 KARYA ================= -->
+<section id="karya" class="page works">
+  <div class="wrap works-grid">
+
+    <div class="works-l">
+      <p class="eyebrow rv"><span class="no">03</span>Karya</p>
+      <h2 class="big focus" data-split="words" aria-label="Karya pilihan">Karya <em>pilihan</em></h2>
+      <p class="lead rv" style="--d:.1s">Lebih dari 20 karya, di antaranya:</p>
+
+      <div class="cards">
+        <article class="glass card rv" data-tilt data-p="0">
+          <div class="ct"><span class="idx">01</span><span class="tag">Game RPG</span></div>
+          <h3>Eternal Requiem</h3><p>Game RPG buatan sendiri.</p>
+          <p class="tech">Canvas 2D · Web Audio · JavaScript</p>
+          <div class="row act"><button class="btn main sm mag" type="button" data-open="0"><span class="t">Pratinjau</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn sm mag" href="karya/eternal-requiem.html" target="_blank" rel="noopener"><span class="t">Buka penuh</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </article>
+        <article class="glass card rv" style="--d:.08s" data-tilt data-p="1">
+          <div class="ct"><span class="idx">02</span><span class="tag">Game balap</span></div>
+          <h3>Pixel Race</h3><p>Game balap bertema neon, Neon Circuit.</p>
+          <p class="tech">Canvas 2D · Web Audio · JavaScript</p>
+          <div class="row act"><button class="btn main sm mag" type="button" data-open="1"><span class="t">Pratinjau</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn sm mag" href="karya/pixel-race.html" target="_blank" rel="noopener"><span class="t">Buka penuh</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </article>
+        <article class="glass card rv" data-tilt data-p="2">
+          <div class="ct"><span class="idx">03</span><span class="tag">Game fighting</span></div>
+          <h3>SanzTakken</h3><p>Game pertarungan ala Tekken.</p>
+          <p class="tech">HTML · CSS · JavaScript</p>
+          <div class="row act"><button class="btn main sm mag" type="button" data-open="2"><span class="t">Pratinjau</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn sm mag" href="karya/sanztakken.html" target="_blank" rel="noopener"><span class="t">Buka penuh</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </article>
+        <article class="glass card rv tall" style="--d:.08s" data-tilt data-p="3">
+          <div class="ct"><span class="idx">04</span><span class="tag">PPT</span></div>
+          <div class="thumb reveal-mask hd"><img src="karya/presentasi-cover.jpg" alt="Sampul presentasi Ocean Power" loading="lazy"></div>
+          <h3>Presentasi</h3><p>Pitch deck Ocean Power.</p>
+          <p class="tech">PowerPoint · PDF</p>
+          <div class="row act"><button class="btn main sm mag" type="button" data-open="3"><span class="t">Pratinjau</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn sm mag" href="karya/presentasi.pptx" target="_blank" rel="noopener"><span class="t">Unduh PPT</span></a></div>
+        </article>
+        <article class="glass card rv" data-tilt data-p="4">
+          <div class="ct"><span class="idx">05</span><span class="tag">Website</span></div>
+          <h3>SsanzZ</h3><p>Web jualan dengan saluran WhatsApp, banner, testimoni, dan FAQ.</p>
+          <p class="tech">HTML · CSS · GitHub Pages</p>
+          <div class="row act"><button class="btn main sm mag" type="button" data-open="4"><span class="t">Pratinjau</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn sm mag" href="https://sanzreseller.github.io/sanz-zoldcyk-/" target="_blank" rel="noopener"><span class="t">Buka web</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </article>
+        <article class="glass card rowwide rv" style="--d:.08s" data-tilt data-p="5">
+          <div class="ct"><span class="idx">06</span><span class="tag">Website</span></div>
+          <h3>Portofolio v1</h3><p>Versi pertama website portofolio saya.</p>
+          <p class="tech">Three.js · WebGL · JavaScript</p>
+          <div class="row act"><button class="btn main sm mag" type="button" data-open="5"><span class="t">Pratinjau</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn sm mag" href="karya/portofolio-v1.html" target="_blank" rel="noopener"><span class="t">Buka web</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </article>
+        <article class="glass card rv" data-tilt data-p="6">
+          <div class="ct"><span class="idx">07</span><span class="tag">Website</span></div>
+          <h3>6teen Coffee</h3><p>Web kedai kopi bertema sinematik dengan keranjang dan pesan lewat WhatsApp.</p>
+          <p class="tech">HTML · CSS · JavaScript · Netlify</p>
+          <div class="row act"><button class="btn main sm mag" type="button" data-open="6"><span class="t">Pratinjau</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn sm mag" href="https://6teencoffe.netlify.app" target="_blank" rel="noopener"><span class="t">Buka web</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </article>
+        <article class="glass card rv" style="--d:.08s" data-tilt data-p="7">
+          <div class="ct"><span class="idx">08</span><span class="tag">Website</span></div>
+          <h3>Portofolio 2026</h3><p>Versi terbaru website portofolio saya, dengan foto yang bisa digoyangkan.</p>
+          <p class="tech">Three.js · WebGL · JavaScript · Netlify</p>
+          <div class="row act"><button class="btn main sm mag" type="button" data-open="7"><span class="t">Pratinjau</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><a class="btn sm mag" href="https://portofolio2026sanz.netlify.app/" target="_blank" rel="noopener"><span class="t">Buka web</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        </article>
+        <article class="glass card wide rv" data-p="8">
+          <div class="ct"><span class="idx">09</span><span class="tag">Desain</span></div>
+          <h3>Desain</h3><p>Poster, banner, dan pricelist. Klik gambar untuk pratinjau.</p>
+          <p class="tech">Adobe Illustrator · Canva · Pixellab</p>
+          <div class="gal">
+            <button type="button" class="reveal-mask hd" data-open="8" data-slide="0" data-cap="Poster Selamat Hari Pahlawan" aria-label="Pratinjau: Poster Selamat Hari Pahlawan"><img src="karya/desain-pahlawan.jpg" alt="Poster Selamat Hari Pahlawan" loading="lazy"></button>
+            <button type="button" class="reveal-mask hd" style="--d:.1s" data-open="8" data-slide="1" data-cap="Banner Lancelot Kishin Denseitsu" aria-label="Pratinjau: Banner Lancelot Kishin Denseitsu"><img src="karya/desain-lancelot.jpg" alt="Banner Lancelot Kishin Denseitsu" loading="lazy"></button>
+            <button type="button" class="reveal-mask hd" style="--d:.2s" data-open="8" data-slide="2" data-cap="Poster Darth Vader" aria-label="Pratinjau: Poster Darth Vader"><img src="karya/desain-vader.jpg" alt="Poster Darth Vader" loading="lazy"></button>
+            <button type="button" class="reveal-mask hd" style="--d:.3s" data-open="8" data-slide="3" data-cap="Pricelist Joki Rank Amana Jubel" aria-label="Pratinjau: Pricelist Joki Rank Amana Jubel"><img src="karya/desain-joki.jpg" alt="Pricelist Joki Rank Amana Jubel" loading="lazy"></button>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <aside class="works-r" aria-label="Foto gantung interaktif">
+      <div class="hang" id="hang">
+        <canvas id="rope" aria-hidden="true"></canvas>
+        <i class="mount" aria-hidden="true"></i>
+        <img id="hung" src="assets/ihsan.webp" alt="Foto Ihsan Ramadhan yang bisa ditarik dan digoyangkan" draggable="false" width="900" height="1408">
+        <p class="hang-hint">Tarik dan goyangkan fotonya</p>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ================= 04 KEAHLIAN ================= -->
+<section id="keahlian" class="page skills">
+  <div class="marquee" id="marq" aria-hidden="true"><span>Web · Desain · Video · Bisnis · AI · </span><span>Web · Desain · Video · Bisnis · AI · </span></div>
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="no">04</span>Keahlian</p>
+    <h2 class="big focus" data-split="words" aria-label="Keahlian saya">Keahlian <em>saya</em></h2>
+    <div class="sk-wrap">
+      <div class="sk-tabs glass rv" role="tablist" aria-label="Kategori keahlian" aria-orientation="vertical" id="sk-tabs">
+        <i class="sk-ind" aria-hidden="true"></i>
+        <button class="sk-tab on" role="tab" id="skt0" aria-controls="skp0" aria-selected="true" tabindex="0" type="button"><span class="idx">01</span><span class="nm">Web Development</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="sk-tab" role="tab" id="skt1" aria-controls="skp1" aria-selected="false" tabindex="-1" type="button"><span class="idx">02</span><span class="nm">Graphic Design</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="sk-tab" role="tab" id="skt2" aria-controls="skp2" aria-selected="false" tabindex="-1" type="button"><span class="idx">03</span><span class="nm">Video Editing</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="sk-tab" role="tab" id="skt3" aria-controls="skp3" aria-selected="false" tabindex="-1" type="button"><span class="idx">04</span><span class="nm">Business</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="sk-tab" role="tab" id="skt4" aria-controls="skp4" aria-selected="false" tabindex="-1" type="button"><span class="idx">05</span><span class="nm">AI &amp; Productivity</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="sk-panel glass lg rv" style="--d:.12s" id="sk-panel">
+        <div class="pane on" role="tabpanel" id="skp0" aria-labelledby="skt0">
+          <div class="pane-h stg" style="--k:0"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 15 7 24l10 9M31 15l10 9-10 9M27 10l-6 28"/></svg><span class="mini">Kategori 01</span></div>
+          <h3 class="stg" style="--k:1">Web Development</h3>
+          <p class="lead stg" style="--k:2">Membangun website dan game yang berjalan langsung di browser, dari struktur sampai animasi.</p>
+          <div class="pane-cols stg" style="--k:3">
+            <div><p class="mini">Alat dan keahlian</p><div class="chips"><span style="--ci:0">HTML</span><span style="--ci:1">CSS</span><span style="--ci:2">Java</span></div></div>
+            <div><p class="mini">Yang saya kerjakan</p><ul class="did"><li>Game RPG, balap, dan fighting buatan sendiri</li><li>Website jualan dengan WhatsApp, banner, testimoni, dan FAQ</li><li>Versi pertama website portofolio ini</li></ul></div>
+          </div>
+          <div class="rel stg" style="--k:4"><p class="mini">Terkait karya</p><div class="row"><button class="btn sm mag" type="button" data-open="0"><span class="t">Eternal Requiem</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn sm mag" type="button" data-open="1"><span class="t">Pixel Race</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn sm mag" type="button" data-open="2"><span class="t">SanzTakken</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn sm mag" type="button" data-open="4"><span class="t">SsanzZ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn sm mag" type="button" data-open="5"><span class="t">Portofolio v1</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn sm mag" type="button" data-open="6"><span class="t">6teen Coffee</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="btn sm mag" type="button" data-open="7"><span class="t">Portofolio 2026</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+        </div>
+        <div class="pane" role="tabpanel" id="skp1" aria-labelledby="skt1" aria-hidden="true">
+          <div class="pane-h stg" style="--k:0"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6 8 42M24 6l16 36M14 30h20"/><circle cx="24" cy="6" r="3"/></svg><span class="mini">Kategori 02</span></div>
+          <h3 class="stg" style="--k:1">Graphic Design</h3>
+          <p class="lead stg" style="--k:2">Merancang logo, poster, banner, dan pricelist yang rapi dan mudah dibaca.</p>
+          <div class="pane-cols stg" style="--k:3">
+            <div><p class="mini">Alat dan keahlian</p><div class="chips"><span style="--ci:0">Adobe Illustrator</span><span style="--ci:1">Canva</span><span style="--ci:2">Pixellab</span></div></div>
+            <div><p class="mini">Yang saya kerjakan</p><ul class="did"><li>Desain logo</li><li>Poster dan banner</li><li>Pricelist</li></ul></div>
+          </div>
+          <div class="rel stg" style="--k:4"><p class="mini">Terkait karya</p><div class="row"><button class="btn sm mag" type="button" data-open="8"><span class="t">Galeri desain</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+        </div>
+        <div class="pane" role="tabpanel" id="skp2" aria-labelledby="skt2" aria-hidden="true">
+          <div class="pane-h stg" style="--k:0"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="11" width="36" height="26" rx="5"/><path d="m21 18 9 6-9 6z"/></svg><span class="mini">Kategori 03</span></div>
+          <h3 class="stg" style="--k:1">Video Editing</h3>
+          <p class="lead stg" style="--k:2">Menyusun video dan motion dengan alat yang ringan dan cepat dipakai.</p>
+          <div class="pane-cols stg" style="--k:3">
+            <div><p class="mini">Alat dan keahlian</p><div class="chips"><span style="--ci:0">CapCut</span><span style="--ci:1">Alight Motion</span></div></div>
+            <div><p class="mini">Yang saya kerjakan</p><ul class="did"><li>Edit video</li><li>Motion</li></ul></div>
+          </div>
+          
+        </div>
+        <div class="pane" role="tabpanel" id="skp3" aria-labelledby="skt3" aria-hidden="true">
+          <div class="pane-h stg" style="--k:0"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 38V26M18 38V16M28 38V22M38 38V9M5 38h38"/></svg><span class="mini">Kategori 04</span></div>
+          <h3 class="stg" style="--k:1">Business</h3>
+          <p class="lead stg" style="--k:2">Menjalankan bisnis sendiri sejak Agustus 2025, dengan keuangan yang dicatat ala akuntansi.</p>
+          <div class="pane-cols stg" style="--k:3">
+            <div><p class="mini">Alat dan keahlian</p><div class="chips"><span style="--ci:0">Mengelola bisnis</span><span style="--ci:1">Memutar uang</span><span style="--ci:2">Ala akuntansi</span></div></div>
+            <div><p class="mini">Yang saya kerjakan</p><ul class="did"><li>Membangun bisnis sendiri sejak Agustus 2025</li><li>Mengatur arus uang bisnis</li></ul></div>
+          </div>
+          
+        </div>
+        <div class="pane" role="tabpanel" id="skp4" aria-labelledby="skt4" aria-hidden="true">
+          <div class="pane-h stg" style="--k:0"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="24" rx="4"/><path d="M17 41h14M24 33v8M14 26l7-6 5 4 8-8"/></svg><span class="mini">Kategori 05</span></div>
+          <h3 class="stg" style="--k:1">AI &amp; Productivity</h3>
+          <p class="lead stg" style="--k:2">Memakai AI untuk bekerja lebih cepat dan menyusun presentasi yang jelas.</p>
+          <div class="pane-cols stg" style="--k:3">
+            <div><p class="mini">Alat dan keahlian</p><div class="chips"><span style="--ci:0">Menguasai AI</span><span style="--ci:1">Membuat PPT</span></div></div>
+            <div><p class="mini">Yang saya kerjakan</p><ul class="did"><li>Menyusun presentasi (PPT)</li><li>Memakai AI dalam pekerjaan sehari-hari</li></ul></div>
+          </div>
+          <div class="rel stg" style="--k:4"><p class="mini">Terkait karya</p><div class="row"><button class="btn sm mag" type="button" data-open="3"><span class="t">Presentasi Ocean Power</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 PENDIDIKAN ================= -->
+<section id="pendidikan" class="page edu">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="no">05</span>Sekolah</p>
+    <h2 class="big focus" data-split="words" aria-label="Pendidikan">Pendidikan</h2>
+    <div class="steps" id="steps">
+      <i class="steps-line"><i id="steps-fill"></i></i>
+      <article class="glass step rv" data-tilt>
+        <span class="idx">I</span>
+        <img src="assets/edu-1.jpg" alt="Logo SD IT Luqmanul Hakim" width="72" height="72">
+        <h3>SD IT Luqmanul Hakim</h3><span>Sekolah dasar</span>
+      </article>
+      <article class="glass step rv" style="--d:.12s" data-tilt>
+        <span class="idx">II</span>
+        <img src="assets/edu-2.jpg" alt="Logo YPM" width="72" height="72">
+        <h3>SMP IT Al Maksum</h3><span>Sekolah menengah pertama</span>
+      </article>
+      <article class="glass step rv" style="--d:.24s" data-tilt>
+        <span class="idx">III</span>
+        <img src="assets/edu-3.jpg" alt="Logo SMK Negeri 9 Medan" width="72" height="72">
+        <h3>SMK Negeri 9 Medan</h3><span>Sekolah menengah kejuruan</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 KONTAK ================= -->
+<section id="kontak" class="page contact">
+  <div class="wrap">
+    <p class="eyebrow rv"><span class="no">06</span>Kontak</p>
+    <h2 class="big focus" data-split="words" aria-label="Mari bicara">Mari <em>bicara</em></h2>
+    <div class="glass lg pad rv ct-panel" style="--d:.1s">
+      <p class="lead">Punya proyek, ide, atau ingin bekerja sama? Hubungi saya lewat:</p>
+      <a class="big-link mag" href="https://instagram.com/sanzyessir" target="_blank" rel="noopener">@sanzyessir<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <p class="lead small"><a href="tel:+6283190297103">083190297103</a><br><a href="mailto:andikelana100485@gmail.com">andikelana100485@gmail.com</a></p>
+      <div class="row">
+        <a class="btn main mag" href="https://instagram.com/sanzyessir" target="_blank" rel="noopener"><span class="t">Kirim pesan</span></a>
+        <button class="btn mag" id="cp" type="button"><span class="t">Salin @sanzyessir</span></button>
+        <a class="btn mag" href="https://wa.me/6283190297103" target="_blank" rel="noopener"><span class="t">WhatsApp</span></a>
+        <a class="btn mag" href="mailto:andikelana100485@gmail.com"><span class="t">Email</span></a>
+      </div>
+    </div>
+    <p class="foot">© 2026 Ihsan Ramadhan</p>
+  </div>
+</section>
+
+</main>
+
+<div id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pv-title">
+  <div class="pv-shade"></div>
+  <div class="pv-panel glass lg">
+    <header class="pv-top">
+      <span class="pv-count"><b id="pv-n">01</b><span> / 07</span></span>
+      <div class="pv-dots" id="pv-dots" aria-hidden="true"></div>
+      <button class="pv-x" type="button" aria-label="Tutup pratinjau"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </header>
+    <div class="pv-body">
+      <section class="pv-info" id="pv-info">
+        <span class="tag" id="pv-tag"></span>
+        <h3 id="pv-title"></h3>
+        <p class="pv-desc" id="pv-desc"></p>
+        <div class="row pv-act" id="pv-act"></div>
+        <p class="mini">Teknologi yang digunakan</p>
+        <ul class="pv-tech" id="pv-tech"></ul>
+      </section>
+      <section class="pv-stage" id="pv-stage" aria-live="polite"></section>
+    </div>
+    <footer class="pv-nav">
+      <button class="pv-pn prev" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span><small>Sebelumnya</small><b id="pv-pname"></b></span></button>
+      <button class="pv-pn next" type="button"><span><small>Berikutnya</small><b id="pv-nname"></b></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </footer>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
